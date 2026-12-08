@@ -1,0 +1,93 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Doce Encanto | Administração</title><link rel="stylesheet" href="style.css"></head><body>
+<aside class="sidebar"><a class="brand" href="#dashboard">DE<span>✦</span><small>DOCE ENCANTO · ADMIN</small></a><nav>
+<a href="#dashboard" data-view="dashboard" class="active">▦ Visão geral</a>
+<a href="#produtos" data-view="produtos">◇ Produtos finais</a>
+<a href="#ingredientes" data-view="ingredientes">▧ Matérias-primas</a>
+ <a href="#custos" data-view="custos">＄ Custos</a>
+<a href="#pedidos" data-view="pedidos">▤ Pedidos</a>
+<a href="#clientes" data-view="clientes">♙ Clientes</a>
+<a href="#funcionarios" data-view="funcionarios">♟ Funcionários</a>
+<a href="#usuarios" data-view="usuarios">♙ Usuários</a>
+<a href="#relatorios" data-view="relatorios">▥ Relatórios</a>
+</nav><div class="sidefoot">Painel administrativo<br><small>Gestão da confeitaria</small></div></aside>
+<main class="main"><header class="topbar"><div><span class="muted">DOCE ENCANTO / ADMIN</span><h1 id="viewTitle">Visão geral</h1></div><div class="row"><span class="user">● Administrador</span></div></header>
+
+<section class="view active" id="view-dashboard">
+<div class="stats">
+<div class="stat"><span>Produtos finais ativos</span><strong id="kProducts">0</strong><small>no catálogo</small></div>
+<div class="stat"><span>Matérias-primas</span><strong id="kIngredients">0</strong><small>insumos cadastrados</small></div>
+<div class="stat"><span>Resumo de estoque</span><strong id="kStock" class="stock-summary">—</strong><small>separado por medida</small></div>
+<div class="stat"><span>Movimentações</span><strong id="kMoves">0</strong><small>entradas e saídas</small></div>
+</div>
+<div class="dashboard-grid">
+<div class="panel chart-panel"><div class="panel-head"><div><h2>Movimentação do estoque</h2><p>Entradas e saídas registradas</p></div><span class="tag">Últimos 7 registros</span></div><div class="legend"><span><i class="dot cyan"></i> Entradas</span><span><i class="dot pink"></i> Saídas</span></div><div id="movementChart" class="bar-chart"></div></div>
+<div class="panel donut-panel"><div class="panel-head"><div><h2>Itens cadastrados</h2><p>Quantidade de registros por categoria (não soma medidas)</p></div></div><div class="donut-wrap"><div id="stockDonut" class="donut"><div><b id="donutPercent">0%</b><small>matérias-primas</small></div></div><div class="donut-legend"><p><i class="dot cyan"></i> Matérias-primas <b id="donutIngredients">0</b></p><p><i class="dot pink"></i> Produtos finais <b id="donutProducts">0</b></p></div></div></div>
+<div class="panel"><div class="panel-head"><div><h2>Estoque baixo</h2><p>Itens que precisam de atenção</p></div></div><div id="lowStock"></div></div>
+<div class="panel"><div class="panel-head"><div><h2>Produtos cadastrados</h2><p>Visão rápida do catálogo e dos saldos atuais</p></div></div><div id="popularList"></div></div>
+</div>
+</section>
+
+<section class="view" id="view-produtos">
+<div class="section-head"><div><h2>Produtos finais</h2><p>Gerencie o catálogo que aparece para os clientes.</p></div><button class="primary" id="addProduct">＋ Novo produto</button></div>
+<div class="panel table-wrap"><table><thead><tr><th>Produto</th><th>Categoria</th><th>Preço normal</th><th>Oferta</th><th>Estoque</th><th>Status</th><th>Ações</th></tr></thead><tbody id="productsRows"></tbody></table></div>
+</section>
+
+<section class="view" id="view-ingredientes">
+<div class="section-head"><div><h2>Matérias-primas e ingredientes</h2><p>Cadastre insumos com unidade de compra, conteúdo da embalagem e custo.</p></div><button class="primary" id="addIngredient">＋ Novo ingrediente</button></div>
+<div class="notice">Exemplo de unidade: 1 cartela = 30 ovos; 1 saco = 5 kg de farinha. O saldo é armazenado em embalagens. O sistema converte o conteúdo para kg, g, L, ml ou unidades na exibição e nas movimentações.</div>
+<div class="panel table-wrap"><table><thead><tr><th>Ingrediente</th><th>Embalagem</th><th>Conteúdo</th><th>Preço da embalagem</th><th>Custo por medida</th><th>Saldo</th><th>Ações</th></tr></thead><tbody id="ingredientsRows"></tbody></table></div>
+</section>
+
+<section class="view" id="view-custos">
+ <div class="section-head"><div><h2>Custos de produção</h2><p>Monte a receita de cada produto e descubra quanto custa produzir uma unidade.</p></div><button class="primary" id="addRecipe">＋ Configurar receita</button></div>
+ <div class="notice">Informe a quantidade usada em g/kg, ml/L ou unidade. O sistema converte automaticamente para a unidade cadastrada no ingrediente e calcula o custo proporcional ao conteúdo e ao preço da embalagem. Informe também quantas unidades finais a receita rende e o custo da embalagem de cada unidade.</div>
+ <div class="stats cost-stats"><div class="stat"><span>Produtos com receita</span><strong id="costConfigured">0</strong><small>receitas cadastradas</small></div><div class="stat"><span>Custo médio por unidade</span><strong id="costAverage">R$ 0,00</strong><small>ingredientes + embalagem</small></div><div class="stat"><span>Ingredientes cadastrados</span><strong id="costIngredientCount">0</strong><small>disponíveis para receitas</small></div><div class="stat"><span>Receitas pendentes</span><strong id="costPending">0</strong><small>produtos sem composição</small></div></div>
+ <div class="panel table-wrap"><table class="cost-table"><thead><tr><th>Produto final</th><th>Rendimento</th><th>Custo dos ingredientes</th><th>Embalagem</th><th>Custo total / unidade</th><th>Preço de venda</th><th>Margem bruta</th><th>Ações</th></tr></thead><tbody id="costRows"><tr><td colspan="8">Carregando custos...</td></tr></tbody></table></div>
+ <p class="hint cost-footnote">A margem exibida é uma estimativa bruta: preço de venda menos ingredientes e embalagem. Não inclui mão de obra, energia, aluguel, taxas ou outros custos indiretos.</p>
+</section>
+
+<section class="view" id="view-pedidos"><div class="section-head"><div><h2>Pedidos</h2><p>Pedidos recebidos pela loja.</p></div></div><div class="panel empty-state">Os pedidos reais serão exibidos aqui após a integração do checkout com a API.</div></section>
+<section class="view" id="view-funcionarios">
+<div class="section-head"><div><h2>Funcionários</h2><p>Cadastre acessos, altere permissões e desative contas.</p></div><button class="primary" id="addEmployee">＋ Novo funcionário</button></div>
+<div class="stats employee-stats"><div class="stat"><span>Contas cadastradas</span><strong id="employeeTotal">0</strong><small>inclui contas desativadas</small></div><div class="stat"><span>Contas ativas</span><strong id="employeeActive">0</strong><small>podem acessar o sistema</small></div><div class="stat"><span>Gerentes</span><strong id="employeeManagers">0</strong><small>acesso de gerente</small></div><div class="stat"><span>Funcionários</span><strong id="employeeStaff">0</strong><small>acesso operacional</small></div></div>
+<div class="panel table-wrap employee-table"><table><thead><tr><th>Nome</th><th>Usuário</th><th>Nível de acesso</th><th>Status</th><th>Cadastro</th><th>Ações</th></tr></thead><tbody id="employeesRows"><tr><td colspan="6">Carregando funcionários...</td></tr></tbody></table></div>
+<div class="section-head attendance-head"><div><h2>Entradas e saídas</h2><p>Registro de acesso e jornada de cada funcionário.</p></div><button class="action" id="refreshAttendance">Atualizar registros</button></div>
+<div class="notice" id="attendanceNotice">A tela está preparada. Para exibir horários reais, o Worker também precisa registrar cada entrada e saída e disponibilizar a rota administrativa de frequência.</div>
+<div class="panel table-wrap"><table><thead><tr><th>Funcionário</th><th>Data</th><th>Entrada</th><th>Saída</th><th>Duração</th></tr></thead><tbody id="attendanceRows"><tr><td colspan="5">Aguardando integração da frequência na API.</td></tr></tbody></table></div>
+</section>
+<section class="view" id="view-clientes"><div class="section-head"><div><h2>Clientes compradores</h2><p>Pessoas que realizaram compras. Este cadastro é independente das contas de login.</p></div></div><div class="panel table-wrap"><table><thead><tr><th>Nome</th><th>E-mail</th><th>Telefone</th><th>Cadastro</th></tr></thead><tbody id="customersRows"></tbody></table></div></section>
+<section class="view" id="view-usuarios">
+<div class="section-head"><div><h2>Contas de usuários</h2><p>Pessoas que possuem conta e fazem login no site. Não representa o cadastro de compradores.</p></div></div>
+<div class="stats users-stats">
+<div class="stat"><span>Contas cadastradas</span><strong id="usersTotal">0</strong><small>total de contas do site</small></div>
+<div class="stat"><span>Contas ativas</span><strong id="usersActive">0</strong><small>podem fazer login</small></div>
+<div class="stat"><span>Contas desativadas</span><strong id="usersInactive">0</strong><small>acesso bloqueado</small></div>
+<div class="stat"><span>Último acesso registrado</span><strong id="usersLastAccess">—</strong><small>data do acesso mais recente</small></div>
+</div>
+<div class="panel table-wrap users-table">
+<table><thead><tr><th>Nome</th><th>E-mail / usuário</th><th>Cadastro</th><th>Último acesso</th><th>Status</th><th>Ações</th></tr></thead>
+<tbody id="usersRows"><tr><td colspan="6">Carregando contas de usuários...</td></tr></tbody></table>
+</div>
+</section>
+<section class="view" id="view-relatorios"><div class="section-head"><div><h2>Relatórios</h2><p>Indicadores operacionais e comerciais.</p></div></div><div class="stats"><div class="stat"><span>Valor estimado dos ingredientes</span><strong id="ingredientValue">R$ 0,00</strong></div><div class="stat"><span>Valor estimado dos produtos</span><strong id="productValue">R$ 0,00</strong></div></div><div class="panel empty-state">Média de vendas, ticket médio e produtos mais comprados serão calculados com os pedidos registrados no banco de dados. Não exibimos médias fictícias.</div></section>
+</main>
+
+<dialog id="recipeDialog" class="modal recipe-modal"><form id="recipeForm"><div class="modal-head"><h2 id="recipeTitle">Configurar receita</h2><button type="button" class="close" id="closeRecipe">×</button></div>
+ <div class="field"><label>Produto final</label><select name="productId" id="recipeProduct" required></select></div>
+ <div class="two"><div class="field"><label>Rendimento da receita (unidades finais)</label><input name="yieldQuantity" type="number" min="0.001" step="0.001" value="1" required><small class="hint">Ex.: se a receita produz 10 doces, informe 10.</small></div><div class="field"><label>Embalagem por unidade final (R$)</label><input name="packagingCost" type="number" min="0" step="0.01" value="0" required><small class="hint">Caixa, pote, etiqueta, laço etc. por produto.</small></div></div>
+ <div class="recipe-items-head"><div><b>Ingredientes da receita</b><small class="hint">Quantidade total usada para preparar o rendimento informado.</small></div><button type="button" class="action" id="addRecipeIngredient">＋ Adicionar ingrediente</button></div>
+ <div id="recipeIngredientRows" class="recipe-ingredient-rows"></div>
+ <div class="recipe-preview"><span>Custo estimado por unidade</span><strong id="recipeLiveCost">R$ 0,00</strong><small id="recipeLiveBreakdown">Ingredientes: R$ 0,00 · Embalagem: R$ 0,00</small></div>
+ <p class="hint" id="recipeFeedback" role="status"></p><div class="modal-actions"><button type="submit" class="primary">Salvar receita</button></div>
+ </form></dialog>
+<dialog id="employeeDialog" class="modal"><form id="employeeForm"><div class="modal-head"><h2 id="employeeFormTitle">Novo funcionário</h2><button type="button" class="close" id="closeEmployee">×</button></div><input name="id" type="hidden"><div class="field"><label>Nome completo</label><input name="name" maxlength="140" required></div><div class="field"><label>Nome de usuário</label><input name="username" minlength="3" maxlength="32" pattern="[a-zA-Z0-9._\-]+" autocomplete="off" required><small class="hint">Use letras sem espaço, números, ponto, hífen ou underline.</small></div><div class="field"><label id="employeePasswordLabel">Senha inicial</label><input name="password" type="password" minlength="10" autocomplete="new-password"><small class="hint" id="employeePasswordHint">Mínimo de 10 caracteres.</small></div><div class="field"><label>Nível de acesso</label><select name="role"><option value="employee">Funcionário comum</option><option value="manager">Gerente</option></select></div><label class="check"><input name="active" type="checkbox" checked> Conta ativa</label><div class="modal-actions"><button type="submit" class="primary">Salvar funcionário</button></div><p class="hint" id="employeeFeedback" role="status"></p></form></dialog>
+<dialog id="itemDialog" class="modal"><form id="itemForm"><div class="modal-head"><h2 id="formTitle">Cadastrar item</h2><button type="button" class="close" id="closeItem">×</button></div><input name="id" type="hidden"><input name="kind" type="hidden">
+<div class="field"><label>Nome</label><input name="name" required></div><div class="field"><label>Descrição</label><textarea name="description" rows="2"></textarea></div>
+<div class="field" id="productCategoryField"><label>Categoria do produto final</label><select name="category" required><option value="">Selecione uma categoria</option><option value="Bolos">Bolos</option><option value="Doces">Doces</option><option value="Sobremesas">Sobremesas</option></select><small class="hint">Esta categoria é exclusiva dos produtos finais.</small></div>
+<div class="two"><div class="field"><label>Preço normal (R$)</label><input name="price" type="number" min="0" step=".01" required></div><div class="field"><label>Estoque inicial (embalagens/unidades)</label><input name="stock" type="number" min="0" step=".01" required></div></div>
+<div id="ingredientFields" class="ingredient-fields hidden"><div class="two"><div class="field"><label>Nome da embalagem</label><input name="packName" placeholder="Ex.: cartela, saco, caixa"></div><div class="field"><label>Quantidade por embalagem</label><input name="packQty" type="number" min=".001" step=".001" placeholder="30 ou 5"></div></div><div class="two"><div class="field"><label>Unidade do conteúdo</label><select name="baseUnit"><option value="kg">Quilograma (kg)</option><option value="g">Grama (g)</option><option value="L">Litro (L)</option><option value="ml">Mililitro (ml)</option><option value="un">Unidade (un.)</option></select></div><div class="field"><label>Unidade de controle</label><input name="stockUnit" placeholder="cartela, saco, caixa"></div></div><p class="hint">Exemplo: embalagem “saco”, conteúdo “5”, unidade “kg”, estoque “2” = 10 kg disponíveis. O saldo é preservado em embalagens no banco; receitas e movimentações convertem para a unidade-base.</p></div>
+<div class="field"><label>Imagem do item</label><input name="imageFile" type="file" accept="image/*"><small class="hint">Imagem enviada com segurança ao ImageKit pelo Worker (máximo de 5 MB).</small><img id="imagePreview" class="image-preview hidden" alt="Prévia da imagem"></div>
+<div class="offer-toggle" id="offerToggleWrap"><label><input name="offer" type="checkbox" id="offerToggle"> Marcar como oferta</label></div>
+<div id="offerFields" class="offer-fields hidden"><div class="field"><label>Preço promocional (R$)</label><input name="offerPrice" type="number" min=".01" step=".01" placeholder="Ex.: 59,90"></div><p class="hint">O cliente verá o preço anterior riscado e o preço da oferta em destaque.</p></div>
+<label class="check"><input name="active" type="checkbox" checked> Item ativo</label><div class="modal-actions"><button type="submit" class="primary">Salvar</button></div></form></dialog>
+<script src="script.js"></script></body></html>
